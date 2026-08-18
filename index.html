@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADC Audio Player - Sound as Digital Samples</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob a"></div>
+<div class="blob b"></div>
+<div class="blob c"></div>
+
+<div class="app">
+  <h1>ADC Audio Player</h1>
+  <p class="subtitle">How sound (analog) becomes digital samples and binary data</p>
+
+  <div class="nav">
+    <button class="nav-btn active" id="navPlayer">Player</button>
+    <button class="nav-btn" id="navLibrary">Recordings Library</button>
+  </div>
+
+  <div class="page active" id="pagePlayer">
+
+  <div class="row">
+    <label class="file-label" for="fileInput">Import Audio File</label>
+    <input type="file" id="fileInput" accept="audio/*">
+    <button class="btn rec" id="recBtn">Record</button>
+    <button class="btn play" id="playBtn" disabled>Play</button>
+    <button class="btn stop" id="stopBtn" disabled>Stop</button>
+  </div>
+
+  <div class="card">
+    <h2>Waveform</h2>
+    <canvas id="waveform" width="800" height="160"></canvas>
+    <div class="meta">
+      <span>Duration: <b id="metaDur">-</b></span>
+      <span>Sample Rate: <b id="metaRate">-</b></span>
+      <span>Channels: <b id="metaCh">-</b></span>
+      <span>Bits per Sample: <b id="metaBits">-</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Analog-to-Digital Conversion - 4-bit Samples (0-7)</h2>
+    <canvas class="sample-wave" id="sampleWave" width="800" height="110"></canvas>
+    <div class="level-legend" id="legend"></div>
+    <div class="sample-table-wrap">
+      <table class="sample-table" id="sampleTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Time (s)</th>
+            <th>Level</th>
+            <th>Decimal (0-7)</th>
+            <th>Binary (4-bit)</th>
+          </tr>
+        </thead>
+        <tbody id="sampleTableBody"></tbody>
+      </table>
+    </div>
+    <div class="stream-label" id="streamLabel"></div>
+    <div class="stream-box" id="streamBox"></div>
+  </div>
+
+  <div class="status" id="status">Import an audio file or record a clip to begin.</div>
+</div>
+
+<div class="page" id="pageLibrary">
+  <div class="card">
+    <h2>Recordings Library</h2>
+    <p class="stream-label" style="margin-top:0">Every recording you make is saved automatically and stays here, even after closing the page. Click "Analyze" to load one back into the player.</p>
+    <div id="recList"></div>
+  </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
