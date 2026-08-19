@@ -88,6 +88,8 @@ h1 {
 .btn.play { background: linear-gradient(135deg, #10b981, #059669); }
 .btn.stop { background: linear-gradient(135deg, #6b7280, #4b5563); }
 .btn.rec { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.btn.back { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.back-row { margin-bottom: 14px; }
 .btn.rec.recording {
   animation: pulse 0.9s ease-in-out infinite;
 }
@@ -273,3 +275,63 @@ input[type="file"] { display: none; }
 .mini-btn.del:hover { background: linear-gradient(135deg, #ef4444, #dc2626); }
 
 .empty-msg { color: var(--muted); font-size: 13px; margin-top: 14px; text-align: center; padding: 30px 0; }
+
+.cover-box {
+  text-align: center;
+  padding: 30px 10px;
+}
+.cover-names {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.cover-name {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.cover-name.n1 { background: linear-gradient(135deg, #22d3ee, #3b82f6); }
+.cover-name.n2 { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+.cover-name.n3 { background: linear-gradient(135deg, #f472b6, #db2777); }
+.cover-name.n4 { background: linear-gradient(135deg, #34d399, #059669); }
+.cover-name.n5 { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+.cover-name.n6 { background: linear-gradient(135deg, #fb7185, #e11d48); }
+.cover-info {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-top: 22px;
+}
+.cover-info h3 {
+  color: var(--cyan);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.cover-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.cover-info ul {
+  margin: 8px 0 10px 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.btn.proceed {
+  margin-top: 28px;
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  font-size: 16px;
+  padding: 13px 36px;
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.4);
+}

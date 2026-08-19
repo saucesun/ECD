@@ -53,6 +53,25 @@
   const pageLibrary = document.getElementById("pageLibrary");
   const recList = document.getElementById("recList");
 
+  const pageCover = document.getElementById("pageCover");
+  const navBar = document.getElementById("navBar");
+  const proceedBtn = document.getElementById("proceedBtn");
+  const backBtn = document.getElementById("backBtn");
+
+  proceedBtn.addEventListener("click", function () {
+    pageCover.classList.remove("active");
+    navBar.style.display = "flex";
+    switchPage(true);
+    statusEl.textContent = "Welcome! Import an audio file or record a clip to begin.";
+  });
+
+  backBtn.addEventListener("click", function () {
+    stopPlayback();
+    pagePlayer.classList.remove("active");
+    navBar.style.display = "none";
+    pageCover.classList.add("active");
+  });
+
   function saveRecordings() {
     try { localStorage.setItem("adcRecordings", JSON.stringify(recordings)); }
     catch (e) { statusEl.textContent = "Storage full - could not save recordings."; }
@@ -90,6 +109,26 @@
     });
   }
 
+  let libAudioBtn = null;
+  let libPlaying = false;
+
+  function resetLibButton() {
+    if (libAudioBtn) {
+      libAudioBtn.textContent = "Play";
+      libAudioBtn.setAttribute("data-act", "play");
+      libAudioBtn = null;
+    }
+    libPlaying = false;
+  }
+
+  function stopLibraryAudio() {
+    if (libAudio) {
+      try { libAudio.pause(); } catch (e) {}
+      libAudio = null;
+    }
+    resetLibButton();
+  }
+
   recList.addEventListener("click", async function (ev) {
     const btn = ev.target.closest("button");
     if (!btn) return;
@@ -107,22 +146,28 @@
     }
 
     if (act === "play") {
-      if (libAudio) { libAudio.pause(); libAudio = null; }
+      if (libPlaying) return;
+      stopLibraryAudio();
       libAudio = new Audio(rec.dataUrl);
-      libAudio.play();
+      libAudioBtn = btn;
+      libAudio.onended = resetLibButton;
+      libAudio.onerror = function () {
+        statusEl.textContent = "Could not play this recording.";
+        stopLibraryAudio();
+      };
+      libPlaying = true;
       btn.textContent = "Stop";
       btn.setAttribute("data-act", "stop");
-      libAudio.onended = function () {
-        btn.textContent = "Play";
-        btn.setAttribute("data-act", "play");
-      };
+      libAudio.play().catch(function () {
+        statusEl.textContent = "Playback failed - the browser blocked audio.";
+        stopLibraryAudio();
+      });
       return;
     }
 
     if (act === "stop") {
-      if (libAudio) { libAudio.pause(); libAudio = null; }
-      btn.textContent = "Play";
-      btn.setAttribute("data-act", "play");
+      stopLibraryAudio();
+      statusEl.textContent = "Playback stopped.";
       return;
     }
 
@@ -439,6 +484,10 @@
   // ---------- Playback ----------
   function play() {
     if (!audioBuffer) return;
+    if (sourceNode) {
+      statusEl.textContent = "Already playing - press Stop first.";
+      return;
+    }
     stopPlayback();
     if (audioCtx.state === "suspended") audioCtx.resume();
     sourceNode = audioCtx.createBufferSource();

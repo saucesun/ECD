@@ -12,15 +12,34 @@
 <div class="blob c"></div>
 
 <div class="app">
-  <h1>ADC Audio Player</h1>
-  <p class="subtitle">How sound (analog) becomes digital samples and binary data</p>
+  <div class="page active" id="pageCover">
+    <div class="cover-box">
+      <h1>ADC Audio Player</h1>
+      <p class="subtitle">How sound (analog) becomes digital samples and binary data</p>
 
-  <div class="nav">
+      <div class="cover-names">
+        <span class="cover-name n1">Tamboboy</span>
+        <span class="cover-name n2">Sale</span>
+        <span class="cover-name n3">Dumandagan</span>
+        <span class="cover-name n4">Cabrera</span>
+        <span class="cover-name n5">Tubis</span>
+        <span class="cover-name n6">Nacario</span>
+      </div>
+
+      <button class="btn proceed" id="proceedBtn">Proceed to Player</button>
+    </div>
+  </div>
+
+  <div class="nav" id="navBar" style="display:none">
     <button class="nav-btn active" id="navPlayer">Player</button>
     <button class="nav-btn" id="navLibrary">Recordings Library</button>
   </div>
 
-  <div class="page active" id="pagePlayer">
+  <div class="page" id="pagePlayer">
+
+  <div class="back-row">
+    <button class="btn back" id="backBtn">Back to Cover</button>
+  </div>
 
   <div class="row">
     <label class="file-label" for="fileInput">Import Audio File</label>
